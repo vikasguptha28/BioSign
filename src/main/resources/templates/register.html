@@ -1,0 +1,123 @@
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" th:href="@{/css/register.css}">
+<script defer th:src="@{/js/register.js}"></script>
+
+<!-- Left section -->
+<div class="login-left">
+
+    <div class="brand">
+        <div class="logo">🌀</div>
+        <h1>BioSign</h1>
+        <p>Universal Biometric Signature System</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <span>🔐</span>
+            <div>
+                <h3>Secure registration</h3>
+                <p>Create your biometric identity securely</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <span>✍️</span>
+            <div>
+                <h3>Digital signatures</h3>
+                <p>Generate and verify secure signatures</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <span>📄</span>
+            <div>
+                <h3>Document management</h3>
+                <p>Upload, sign, and verify documents</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Right section -->
+<div class="login-right">
+
+    <div class="login-card">
+
+        <h2>Create account</h2>
+        <p>Register to access the BioSign platform</p>
+
+        <div id="registerError" class="alert error" style="display:none;"></div>
+<form id="registerForm" class="login-form">
+
+    <div class="input-group">
+        <label>Full name</label>
+        <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="Enter your full name"
+            required>
+    </div>
+
+    <div class="input-group">
+        <label>Email</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required>
+    </div>
+
+    <div class="input-group">
+        <label>Phone</label>
+        <input
+            type="text"
+            id="phone"
+            name="phone"
+            placeholder="Enter your phone number"
+            required>
+    </div>
+
+    <div class="input-group">
+        <label>Government ID number</label>
+        <input
+            type="text"
+            id="governmentIdNumber"
+            name="governmentIdNumber"
+            placeholder="Enter your government ID"
+            required>
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            required>
+    </div>
+
+    <button type="submit" class="login-btn">
+        Create account
+    </button>
+
+</form>
+
+        <div class="login-footer">
+            Already have an account?
+            <a href="/login">Sign in</a>
+        </div>
+
+    </div>
+
+</div>
+``

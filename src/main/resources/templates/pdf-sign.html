@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BioSign PDF Sign</title>
+
+    <link rel="stylesheet"
+          href="/css/pdf-sign.css?v=3">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    </script>
+
+</head>
+
+<body>
+
+<div class="pdf-page">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="pdf-sidebar">
+
+        <h2>BioSign</h2>
+
+        <div class="sidebar-section">
+
+            <!-- Upload PDF -->
+
+            <label for="pdfFile"
+                   class="upload-btn">
+
+                📄 Upload PDF
+
+            </label>
+
+            <input
+                type="file"
+                id="pdfFile"
+                accept="application/pdf"
+                style="display:none;"
+            >
+
+            <!-- Load PDF -->
+
+            <button
+                id="uploadBtn"
+                class="side-btn">
+
+                Load PDF
+
+            </button>
+
+        </div>
+
+
+        <div class="info-box">
+
+            Click anywhere on the document
+            to place your biometric signature.
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="pdf-main">
+
+        <!-- HEADER -->
+
+        <div class="pdf-header">
+
+            <div>
+
+                <h1>
+                    BioSign PDF Sign
+                </h1>
+
+                <p class="subtitle">
+                    Secure biometric document signing
+                </p>
+
+            </div>
+
+
+            <!-- Download signed PDF -->
+
+            <a
+                id="downloadSignedPdf"
+                class="download-btn"
+                style="display:none;">
+
+                ⬇ Download signed PDF
+
+            </a>
+
+        </div>
+
+
+        <!-- ================= PDF VIEWER ================= -->
+
+        <div class="pdf-viewer-card">
+
+            <div class="viewer-top">
+
+                <span class="badge">
+                    Secure Signing
+                </span>
+
+                <span class="page-indicator">
+                    Page 1 / 1
+                </span>
+
+            </div>
+
+
+            <!-- PDF CONTAINER -->
+
+            <div
+                id="pdfContainer"
+                class="pdf-container">
+
+                <canvas
+                    id="pdfCanvas">
+                </canvas>
+
+
+                <!-- QUICK SIGN -->
+
+                <button
+                    id="signHereBtn"
+                    class="quick-sign-btn">
+
+                    ⚡ Quick Sign
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="/js/pdf-sign.js?v=3"></script>
+
+</body>
+
+</html>

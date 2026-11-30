@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BioSign - Verify Document</title>
+
+    <link rel="stylesheet"
+          href="/css/verify.css">
+</head>
+
+<body>
+
+<div class="verify-page">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ◉
+            </div>
+
+            <div>
+                <h2>BioSign</h2>
+
+                <span>
+                    Universal Biometric<br>
+                    Signature System
+                </span>
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="/dashboard">
+                📊 Dashboard
+            </a>
+
+            <a href="/profile">
+                👤 Profile
+            </a>
+
+            <a href="/fingerprint">
+                🌀 Register fingerprint
+            </a>
+
+            <a href="/signature">
+                ✍️ My signature
+            </a>
+
+            <a href="/documents">
+                📄 Documents
+            </a>
+
+            <a href="/verify"
+               class="active">
+                🛡️ Verify document
+            </a>
+
+            <a href="/signature-history">
+                🕘 Signature history
+            </a>
+
+            <a href="/audit-logs">
+                📋 Audit logs
+            </a>
+
+            <a href="/settings">
+                ⚙️ Settings
+            </a>
+
+            <a href="/logout">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+
+                <h1>
+                    Verify Document
+                </h1>
+
+                <p>
+                    Verify BioSign signature and document integrity
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= VERIFICATION CARD ================= -->
+
+        <section class="upload-card">
+
+            <div class="upload-icon">
+                🛡️
+            </div>
+
+            <h2>
+                Document Verification
+            </h2>
+
+            <p>
+                Upload a BioSign signed PDF to verify its
+                authenticity, signature and integrity.
+            </p>
+
+
+            <!-- FILE INPUT -->
+
+            <div class="file-upload">
+
+                <label for="pdfFile"
+                       class="file-label">
+
+                    📄 Choose Signed PDF
+
+                </label>
+
+                <input
+                    type="file"
+                    id="pdfFile"
+                    accept="application/pdf,.pdf"
+                >
+
+                <div id="fileName"
+                     class="file-name">
+
+                    No file selected
+
+                </div>
+
+            </div>
+
+
+            <!-- VERIFY BUTTON -->
+
+            <button
+                type="button"
+                id="verifyBtn"
+                class="verify-btn">
+
+                🛡️ Verify Document
+
+            </button>
+
+
+            <!-- LOADING -->
+
+            <div
+                id="loading"
+                class="loading"
+                style="display:none;">
+
+                <div class="spinner"></div>
+
+                <p>
+                    Verifying document...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RESULT ================= -->
+
+        <section
+            id="resultCard"
+            class="result-card"
+            style="display:none;">
+
+            <div class="result-header">
+
+                <div>
+
+                    <h2 id="resultTitle">
+                        Verification Result
+                    </h2>
+
+                    <p id="resultMessage">
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="statusBadge"
+                    class="status-badge">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="/js/verify.js"></script>
+
+</body>
+
+</html>

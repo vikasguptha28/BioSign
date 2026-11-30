@@ -1,0 +1,111 @@
+<div class="sidebar" th:fragment="sidebar">
+
+    <!-- Logo -->
+
+<div class="logo-section">
+    <div class="logo-icon">🌀</div>
+    <div>
+        <h2>BioSign</h2>
+        <p>Universal Biometric Signature System</p>
+    </div>
+</div>
+
+<!-- Navigation -->
+
+<ul class="menu">
+
+<li class="active">
+    <a th:href="@{/dashboard}" class="menu-link">
+        <span>📊</span>
+        <span>Dashboard</span>
+    </a>
+</li>
+
+<li>
+    <a href="#" class="menu-link">
+        <span>👤</span>
+        <span>Profile</span>
+    </a>
+</li>
+
+<li>
+    <a th:href="@{/fingerprint}" class="menu-link">
+        <span>🌀</span>
+        <span>Register Fingerprint</span>
+    </a>
+</li>
+
+<li>
+    <a href="#" class="menu-link">
+        <span>✍️</span>
+        <span>My Signature</span>
+    </a>
+</li>
+
+<li>
+    <a href="#" class="menu-link">
+        <span>📄</span>
+        <span>Documents</span>
+    </a>
+</li>
+
+<li>
+    <a href="#" class="menu-link">
+        <span>🛡️</span>
+        <span>Verify Document</span>
+    </a>
+</li>
+
+<li>
+    <a href="#" class="menu-link">
+        <span>🕒</span>
+        <span>Signature History</span>
+    </a>
+</li>
+
+<li>
+    <a href="#" class="menu-link">
+        <span>📋</span>
+        <span>Audit Logs</span>
+    </a>
+</li>
+
+<li>
+    <a href="#" class="menu-link">
+        <span>⚙️</span>
+        <span>Settings</span>
+    </a>
+</li>
+
+<li class="logout">
+    <a href="javascript:void(0)" onclick="logout()" class="menu-link">
+        <span>🚪</span>
+        <span>Logout</span>
+    </a>
+</li>
+
+
+</ul>
+
+<!-- Logged-in User -->
+
+<div class="user-card">
+
+
+<div class="avatar" id="sidebarAvatar">
+    U
+</div>
+
+<h4 id="sidebarUserName">
+    User Name
+</h4>
+
+<p>Authenticated User</p>
+
+<small id="sidebarUserEmail">
+    email@example.com
+</small>
+
+
+</div>
+    

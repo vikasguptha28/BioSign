@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BioSign Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo-section">
+            <div class="logo-icon">🌀</div>
+
+            <div>
+                <h2>BioSign</h2>
+                <p>Universal Biometric Signature System</p>
+            </div>
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <a th:href="@{/dashboard}" class="menu-link">
+                    <span>📊</span>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+           <li>
+    <a th:href="@{/profile}" class="menu-link">
+        <span>👤</span>
+        <span>Profile</span>
+    </a>
+</li>
+            </li>
+
+            <li>
+                <a th:href="@{/fingerprint}" class="menu-link">
+                    <span>🌀</span>
+                    <span>Register fingerprint</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="menu-link">
+                    <span>✍️</span>
+                    <span>My signature</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="menu-link">
+                    <span>📄</span>
+                    <span>Documents</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="@{/verify}" class="menu-link">
+                    <span>🛡️</span>
+                    <span>Verify document</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="menu-link">
+                    <span>🕒</span>
+                    <span>Signature history</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="menu-link">
+                    <span>📋</span>
+                    <span>Audit logs</span>
+                </a>
+            </li>
+
+            <li>
+<a th:href="@{/settings}" class="menu-link">
+        <span>⚙️</span>
+        <span>Settings</span>
+    </a>
+</li>
+
+            <li class="logout">
+                <a href="javascript:void(0)" onclick="logout()" class="menu-link">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Logged in user -->
+        <div class="user-card">
+            <div class="avatar" id="sidebarAvatar">U</div>
+            <h4 id="sidebarUserName">User Name</h4>
+            <p>Authenticated User</p>
+            <small id="sidebarUserEmail">email@example.com</small>
+        </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <div class="topbar">
+
+            <div class="left-section">
+                <span class="menu-toggle">☰</span>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="right-section">
+
+                <div class="notification">
+                    🔔
+                    <span class="badge">3</span>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar" id="topUserAvatar">U</div>
+                    <span id="topUserName">User</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Dashboard content -->
+        <div class="content-area">
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">📄</div>
+
+                    <div>
+                        <h4>Total documents</h4>
+                        <h2 id="totalDocuments">0</h2>
+                        <p>Uploaded documents</p>
+                    </div>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">✔️</div>
+
+                    <div>
+                        <h4>Verified documents</h4>
+                        <h2 id="verifiedDocuments">0</h2>
+                        <p>Successfully verified</p>
+                    </div>
+                </div>
+
+                <div class="stat-card purple">
+                    <div class="stat-icon">🕒</div>
+
+                    <div>
+                        <h4>Pending documents</h4>
+                        <h2 id="pendingDocuments">0</h2>
+                        <p>Waiting for verification</p>
+                    </div>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="stat-icon">✍️</div>
+
+                    <div class="signature-box">
+                        <img id="signatureImage"
+                             src=""
+                             alt="Signature"
+                             style="display:none; max-width:100%; max-height:70px;">
+
+                        <p id="noSignatureText">Signature not registered</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Main section -->
+            <div class="main-grid">
+
+                <!-- Quick actions -->
+                <div class="card">
+
+                    <h3>Quick actions</h3>
+
+                    <div class="action-grid">
+
+                        <div class="action-card blue">
+                            <div class="action-icon">🌀</div>
+
+                            <h4>Register fingerprint</h4>
+
+                            <button type="button"
+                                    onclick="window.location.href='/fingerprint'">
+                                Register
+                            </button>
+                        </div>
+
+                        <div class="action-card blue">
+
+                            <div class="action-icon">🛡️</div>
+
+                            <h4>Verify document</h4>
+
+                            <button type="button"
+                                    onclick="window.location.href='/verify'">
+                                Verify
+                            </button>
+
+                        </div>
+
+                        <!-- Sign document -->
+                        <div class="action-card blue">
+
+                            <div class="action-icon">✍️</div>
+
+                            <h3>Sign document</h3>
+
+                            <button id="signNowBtn"
+                                    type="button"
+                                    class="action-btn purple">
+                                Sign now
+                            </button>
+
+                        </div>
+
+                        <div class="action-card blue">
+    <div class="action-icon">📄</div>
+    <h4>Upload document</h4>
+    <button type="button" onclick="openUploadModal()">
+        Upload
+    </button>
+</div>
+
+                    </div>
+
+                </div>
+
+                <!-- Profile summary -->
+                <div class="card">
+
+                    <h3>Profile summary</h3>
+
+                    <div class="profile-summary">
+
+                        <div class="profile-item">
+                            <strong>Name</strong>
+                            <span id="profileName">Loading...</span>
+                        </div>
+
+                        <div class="profile-item">
+                            <strong>Email</strong>
+                            <span id="profileEmail">Loading...</span>
+                        </div>
+
+                        <div class="profile-item">
+                            <strong>Phone</strong>
+                            <span id="profilePhone">Loading...</span>
+                        </div>
+
+                        <div class="profile-item">
+                            <strong>Member since</strong>
+                            <span id="memberSince">-</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom section -->
+            <div class="bottom-grid">
+
+                <!-- Recent documents -->
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3>Recent documents</h3>
+                        <a href="#">View all</a>
+                    </div>
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Document name</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Uploaded on</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentDocumentsBody">
+
+                            <tr>
+                                <td colspan="4"
+                                    style="text-align:center;color:#64748b;">
+                                    Loading documents...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Signature preview -->
+                <div class="card">
+
+                    <h3>Signature preview</h3>
+
+                    <div class="signature-box">
+
+                        <img id="signatureImageBottom"
+                             src=""
+                             alt="Signature"
+                             style="display:none; max-width:100%; max-height:120px;">
+
+                        <p id="noSignatureTextBottom">
+                            Signature not registered
+                        </p>
+
+                    </div>
+
+                    <p>
+                        <strong>Version:</strong>
+                        <span id="signatureVersionBottom">
+                            Not Registered
+                        </span>
+                    </p>
+
+                    <button class="full-btn" type="button">
+                        View signature history
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Upload Modal -->
+            <div id="uploadModal"
+                 class="modal"
+                 style="display:none;">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h3>Upload document</h3>
+
+                        <span class="close"
+                              onclick="closeUploadModal()">
+                            &times;
+                        </span>
+                    </div>
+
+                    <form id="uploadForm">
+
+                        <div class="input-group">
+                            <label>Document type</label>
+
+                            <select name="documentType" required>
+                                <option value="">Select document type</option>
+                                <option value="General">General</option>
+                                <option value="KYC">KYC</option>
+                                <option value="Agreement">Agreement</option>
+                                <option value="Loan">Loan</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Choose file</label>
+                            <input type="file" name="file" required>
+                        </div>
+
+                        <button type="submit" class="login-btn">
+                            Upload document
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                © 2026 BioSign. All rights reserved.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script th:src="@{/js/dashboard.js}"></script>
+
+</body>
+</html>
